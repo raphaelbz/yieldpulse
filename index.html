@@ -30,22 +30,16 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .btn.gold:hover{background:linear-gradient(180deg,#fbe8b4,#ecc26a)}
 .btn.ghost{background:none;color:var(--muted);font-weight:500;font-size:15px;min-height:44px;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}
 
-/* Barre du haut */
-.top{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:18px;padding:8px 8px 8px 18px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 10px 30px rgba(0,0,0,.25)}
-.top .mark{font-family:"Inter Tight",sans-serif;font-weight:600;font-size:15px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
-.top .mark svg{width:16px;height:16px;fill:var(--gold)}
-.steps{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.steps li{font-size:13px;font-weight:500;color:var(--faint);padding:6px 12px;border-radius:999px;transition:background .3s,color .3s}
-.steps li.on{color:var(--ink);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.steps li.done{color:var(--muted)}
-
 /* Scène */
-#scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(108px,15vh,140px) max(5vw,16px) clamp(170px,30vh,300px);overflow:hidden;isolation:isolate;
+#scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(64px,11vh,110px) max(5vw,16px) clamp(170px,30vh,300px);overflow:hidden;isolation:isolate;
   background:radial-gradient(55% 45% at 18% 22%,rgba(47,170,122,.22),transparent 70%),radial-gradient(45% 40% at 86% 34%,rgba(241,207,122,.10),transparent 70%),radial-gradient(60% 50% at 50% 70%,rgba(34,130,100,.22),transparent 70%),linear-gradient(#040f0b,#08221a 50%,#0d3428)}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #city{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(180px,36vh,340px);z-index:-2}
-#moon{position:absolute;top:clamp(80px,12vh,110px);right:max(7vw,20px);width:clamp(48px,7vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf6,#f1e7cb 55%,#d8c79c);box-shadow:0 0 0 10px rgba(245,233,200,.04),0 0 80px 24px rgba(245,233,200,.14);z-index:-2}
+#moon{position:absolute;top:clamp(28px,7vh,64px);right:max(7vw,20px);width:clamp(48px,7vw,78px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf6,#f1e7cb 55%,#d8c79c);box-shadow:0 0 0 10px rgba(245,233,200,.04),0 0 80px 24px rgba(245,233,200,.14);z-index:-2}
 .msg{text-align:center;max-width:640px;display:grid;gap:14px;justify-items:center}
+.msg:not([hidden])>*{animation:in .8s cubic-bezier(.16,.9,.3,1) both}
+.msg:not([hidden])>h1{animation-delay:.08s}.msg:not([hidden])>p{animation-delay:.16s}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
 .msg .kick{font-size:14px;font-weight:500;color:var(--gold);padding:6px 14px}
 .msg p.sub{color:var(--muted);font-size:clamp(16px,1.9vw,18px);max-width:52ch}
 .stage{position:relative;width:100%;max-width:760px;display:grid;justify-items:center;margin-top:clamp(24px,4.5vh,44px)}
@@ -105,7 +99,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .below{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;min-height:50px}
 
 @media(max-width:640px){
-  .steps li{padding:6px 9px}
+  #scene{padding-top:84px}
+  #moon{top:20px;right:18px;width:44px}
   .pass{--stub:196px;border-radius:26px}
   .p-head{padding:18px 18px 0}
   .route{padding:22px 18px 18px;gap:10px}
@@ -114,7 +109,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
   .bc{grid-column:1/-1;max-width:none;height:64px}
   .flight .lbl{display:none}
 }
-@media(max-width:400px){.top .mark span{display:none}.top{gap:10px;padding-left:12px}}
 
 /* Idées */
 .band{padding-block:clamp(64px,9vw,120px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
@@ -149,11 +143,6 @@ footer .glass{margin-top:18px;min-height:46px;padding:0 22px;border:0;font-size:
 </head>
 <body>
 
-<header class="top glass pill">
-  <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 6.6L21 9l-5.2 4.3L17.6 20 12 16.3 6.4 20l1.8-6.7L3 9l6.6-.4z"/></svg><span>Noël 2026</span></div>
-  <ol class="steps" id="steps"><li>Cadeau</li><li>Billet</li><li>Surprise</li></ol>
-</header>
-
 <section id="scene">
   <div id="moon" aria-hidden="true"></div>
   <svg id="city" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -176,7 +165,7 @@ footer .glass{margin-top:18px;min-height:46px;padding:0 22px;border:0;font-size:
     <p class="sub">Ton cadeau ne tient pas dans un paquet. Enfin, presque.</p>
   </div>
   <div class="msg" data-s="1" hidden>
-    <span class="kick glass pill">Étape 2 sur 3</span>
+    <span class="kick glass pill">Ta carte d'embarquement</span>
     <h1>Ton billet est arrivé</h1>
     <p class="sub">Efface le givre sur la carte pour découvrir où on part.</p>
   </div>
@@ -510,8 +499,6 @@ $('#replay').addEventListener('click', () => {
 /* ---------- Rendu ---------- */
 function render() {
   document.querySelectorAll('.msg').forEach(m => { m.hidden = +m.dataset.s !== S.stage; });
-  document.querySelectorAll('#steps li').forEach((li, i) => { li.classList.toggle('on', i === S.stage); li.classList.toggle('done', i < S.stage); });
-  $('#steps').lastElementChild.textContent = S.stage >= 2 ? 'Dublin' : 'Surprise';
   $('#gift-wrap').hidden = S.stage > 0;
   $('#ticket-wrap').hidden = S.stage < 1;
   $('#after').hidden = S.stage < 2;

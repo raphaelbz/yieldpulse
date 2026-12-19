@@ -447,7 +447,7 @@ gift.addEventListener('click', () => {
   gift.classList.remove('shake', 'nudge'); gift.classList.add('open');
   burst(gr.left + gr.width / 2, gr.top + gr.height * .4, 110);
   rays(gr);
-  setTimeout(() => { S.stage = 1; render(); emerge(gr); setupScratch(); stage.style.setProperty('--heat', '0'); }, reduce ? 0 : 520);
+  setTimeout(() => { S.stage = 1; render(); emerge(gr); setupScratch(); stage.style.setProperty('--heat', '0'); setTimeout(() => $('#scratch')._auto?.(), reduce ? 600 : 2200); }, reduce ? 0 : 520);
 });
 function rays(gr) {
   if (reduce) return;
@@ -512,6 +512,21 @@ function setupScratch() {
   c.addEventListener('pointermove', e => { if (!down) return; rub(pos(e)); if (++moves % 2 === 0) spark(e.clientX, e.clientY); if (moves % 12 === 0) check(); });
   const up = () => { if (!down) return; down = false; last = null; check(); };
   c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+  /* Dégivrage automatique : un balayage en zigzag, puis la révélation */
+  c._auto = () => {
+    if (S.stage !== 1 || down) return;
+    if (reduce) { reveal(); return; }
+    const t0 = performance.now(), D = 750, rows = 4; last = null;
+    const step = now => {
+      if (S.stage !== 1) return;
+      const k = Math.min(1, (now - t0) / D), u = k * rows, row = Math.floor(Math.min(u, rows - .001)), f = u - row;
+      const px = row % 2 ? W * (1 - f) : W * f, py = H * (row + .5) / rows;
+      rub([px, py]);
+      const b = c.getBoundingClientRect(); spark(b.left + px, b.top + py);
+      if (k < 1) requestAnimationFrame(step); else reveal();
+    };
+    requestAnimationFrame(step);
+  };
 }
 function reveal() {
   if (S.stage >= 2) return;
